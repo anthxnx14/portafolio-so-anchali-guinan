@@ -31,3 +31,34 @@ cd semana06
 
 # Archivo de muestra
 .\radiografia_procesos.ps1 -Muestra .\muestras_procesos_windows.csv; echo "Código: $LASTEXITCODE"
+
+
+---
+
+## Linux · `radiografia_procesos.sh` (Anthony Anchali)
+
+### Archivos
+- `radiografia_procesos.sh`: script de Bash.
+- `muestras_ps_linux.txt`: archivo de muestra.
+- `radiografia_DESKTOP-TGCDG8F_20261211_2025.txt`: informe de prueba con muestra.
+- `radiografia_DESKTOP-TGCDG8F_20261211_2026.txt`: informe de ejecución real en Ubuntu 24.04 WSL.
+
+### Qué revisa
+1. **Tablero por estado:** procesos R, S, D, T, Z e I.
+2. **Procesos por dueño:** agrupación por usuario.
+3. **Los que más consumen:** cinco procesos con mayor CPU y memoria.
+4. **Zombis y su padre:** identificación de zombis y sus procesos padre.
+5. **Platos de la casa:** servicios activos y fallidos.
+6. **Agenda:** temporizadores de systemd y tareas cron.
+7. **Veredicto:** resultado OK o ALERTA y código de salida 0 o 1.
+
+### Ejecución
+```bash
+cd semana06
+
+# Tablero real del equipo
+./radiografia_procesos.sh
+
+# Archivo de muestra
+./radiografia_procesos.sh -m muestras_ps_linux.txt
+```
