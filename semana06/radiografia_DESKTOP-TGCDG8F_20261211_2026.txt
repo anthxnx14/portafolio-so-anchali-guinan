@@ -1,0 +1,69 @@
+Radiografía de procesos · DESKTOP-TGCDG8F · 2026-12-11 20:26
+
+=== 1 · Tablero por estado ===
+Total de platos: 25
+Cantidad por estado:
+  S: 24 (Bloqueados)
+  R: 1 (En ejecución o listos)
+→ Sección 1: OK
+
+=== 2 · Platos por dueño ===
+Procesos por usuario:
+     15 root
+      6 anthxnx+
+      2 systemd+
+      1 syslog
+      1 message+
+→ Sección 2: OK
+
+=== 3 · Los que más consumen ===
+Cinco procesos con mayor uso de CPU:
+PID: 779     Usuario: anthxnx+   CPU: 100% Nombre: ps
+PID: 689     Usuario: root       CPU: 0.3% Nombre: wsl-pro-service
+PID: 1       Usuario: root       CPU: 0.0% Nombre: systemd
+PID: 2       Usuario: root       CPU: 0.0% Nombre: init-systemd(Ub
+PID: 3       Usuario: root       CPU: 0.0% Nombre: init-watcher
+Cinco procesos con mayor uso de memoria:
+PID: 229     Usuario: root       MEM: 0.3% Nombre: unattended-upgr
+PID: 44      Usuario: root       MEM: 0.2% Nombre: systemd-journal
+PID: 1       Usuario: root       MEM: 0.1% Nombre: systemd
+PID: 110     Usuario: systemd+   MEM: 0.1% Nombre: systemd-resolve
+PID: 111     Usuario: systemd+   MEM: 0.1% Nombre: systemd-timesyn
+→ Sección 3: OK
+
+=== 4 · Zombis y su padre (umbral: 1) ===
+Cantidad de zombis: 0
+El padre debe recoger el proceso mediante wait(); si termina, systemd puede adoptarlo y recogerlo.
+→ Sección 4: OK
+
+=== 5 · Platos de la casa (servicios) ===
+Servicios en marcha: 13
+Servicios fallidos: 0
+→ Sección 5: OK
+
+=== 6 · Agenda del gerente (temporizadores) ===
+Temporizadores de systemd:
+Sat 2026-12-12 00:00:00 -05 3h 33min Fri 2026-12-11 19:52:53 -05 32min ago dpkg-db-backup.timer         dpkg-db-backup.service
+Sat 2026-12-12 00:00:00 -05 3h 33min Fri 2026-12-11 19:52:53 -05 32min ago logrotate.timer              logrotate.service
+Sat 2026-12-12 01:50:37 -05 5h 24min Fri 2026-11-20 13:12:31 -05         - man-db.timer                 man-db.service
+Sat 2026-12-12 06:14:46 -05       9h Fri 2026-12-11 20:01:42 -05 24min ago apt-daily-upgrade.timer      apt-daily-upgrade.service
+Sat 2026-12-12 07:38:20 -05      11h Fri 2026-12-11 20:06:08 -05 19min ago motd-news.timer              motd-news.service
+Sat 2026-12-12 15:09:14 -05      18h Fri 2026-12-11 20:19:58 -05  6min ago apt-daily.timer              apt-daily.service
+Sat 2026-12-12 20:08:49 -05      23h Fri 2026-12-11 20:08:18 -05 17min ago systemd-tmpfiles-clean.timer systemd-tmpfiles-clean.service
+Sun 2026-12-13 03:10:42 -05 1 day 6h Thu 2026-12-10 22:25:48 -05         - e2scrub_all.timer            e2scrub_all.service
+
+Tareas programadas con cron:
+No hay tareas cron configuradas para este usuario.
+→ Sección 6: OK
+
+=== 7 · Veredicto ===
+Estado de las secciones:
+Sección 1: OK
+Sección 2: OK
+Sección 3: OK
+Sección 4: OK
+Sección 5: OK
+Sección 6: OK
+VEREDICTO GENERAL: OK
+
+Informe guardado en: radiografia_DESKTOP-TGCDG8F_20261211_2026.txt
