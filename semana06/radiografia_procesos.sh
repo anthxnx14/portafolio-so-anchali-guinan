@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  Deber 6 · Radiografía de procesos (Linux)              ESQUELETO PARA COMPLETAR
+#  Deber 6 · Radiografía de procesos (Linux)              ENTREGA COMPLETADA
 #  Sistemas Operativos · EPN · Semana 6
 # -----------------------------------------------------------------------------
-#  Autores:   <Integrante 1>, <Integrante 2>
-#  Fecha:     <AAAA-MM-DD>
-#  Uso de IA: <Declara aquí si usaste IA generativa y para qué, o escribe «No».>
+#  Autores:   Jonathan Guiñán, Anthony Anchali
+#  Fecha:     2026-12-11
+#  Uso de IA: Se utilizó IA generativa únicamente como apoyo para la elaboración y revisión del código Bash.
 # -----------------------------------------------------------------------------
 #  Qué debe hacer: revisar el tablero de platos (procesos) y dar un veredicto.
 #    1 · Tablero por estado   cuántos platos hay en cada estado (R, S, D, T, Z, I)
@@ -74,7 +74,6 @@ seccion1() {
     # Extra: traduce cada letra (R ejecución/listo, S bloqueado, T apartado, Z zombi = ficha por retirar...)
     #        con un case dentro de un  while read -r n e; do ... done
     # Regla: informativa → marca 1 OK
-    # TODO
         total=$(tablero | wc -l)
     echo "Total de platos: $total"
     echo "Cantidad por estado:"
@@ -102,7 +101,6 @@ seccion2() {
     titulo "2 · Platos por dueño"
     # Pista: tablero | awk '{print $3}' | sort | uniq -c | sort -rn | head -n 10
     # Regla: informativa → marca 2 OK
-    # TODO
     echo "Procesos por usuario:"
     tablero | awk '{print $3}' | sort | uniq -c | sort -rn | head -n 10
     marca 2 OK
@@ -115,7 +113,6 @@ seccion3() {
     # Pista: tablero | sort -k6,6 -rn | head -n 5     → los 5 con más %MEM
     # Muestra PID, dueño, porcentaje y nombre (awk '{printf ...}').
     # Regla: informativa → marca 3 OK
-    # TODO
     echo "Cinco procesos con mayor uso de CPU:"
     tablero | sort -k5,5nr | head -n 5 |
     awk '{printf "PID: %-7s Usuario: %-10s CPU: %s%% Nombre: %s\n", $1,$3,$5,$7}'
@@ -135,7 +132,6 @@ seccion4() {
     #        tablero | awk -v p="$ppid" '$1==p {print $7}'
     # Regla: ALERTA si hay UMBRAL zombis o más. Explica en una línea cómo
     #        se hacen desaparecer (Taller 1, reto).
-    # TODO
     zombis=$(tablero | awk 'substr($4,1,1)=="Z"')
     cantidad=$(printf '%s\n' "$zombis" | awk 'NF {n++} END {print n+0}')
 
@@ -165,7 +161,6 @@ seccion5() {
     # Pista: systemctl list-units --type=service --state=running --no-legend --plain | wc -l
     # Pista: systemctl list-units --type=service --state=failed  --no-legend --plain | awk '{print $1}'
     # Regla: ALERTA si hay algún servicio fallido; si no, OK.
-    # TODO
         activos=$(systemctl list-units --type=service --state=running --no-legend --plain | wc -l)
 
     fallidos=$(systemctl list-units --type=service --state=failed --no-legend --plain | awk '{print $1}')
@@ -189,7 +184,6 @@ seccion6() {
     #        (muestra el nombre de cada .timer y cuándo toca la próxima vez)
     # Pista: crontab -l 2>/dev/null   → la agenda clásica de tu usuario (puede estar vacía)
     # Regla: informativa → marca 6 OK
-    # TODO
     echo "Temporizadores de systemd:"
     systemctl list-timers --no-pager --no-legend | head -n 10
 
@@ -212,7 +206,6 @@ seccion7() {
     titulo "7 · Veredicto"
     # Pista: recorre  for n in 1 2 3 4 5 6  y muestra ${ESTADO[$n]}.
     #        Cuenta las ALERTA y termina con «return 0» si no hay ninguna o «return 1» si hay alguna.
-    # TODO
     alertas=0
 
     echo "Estado de las secciones:"
