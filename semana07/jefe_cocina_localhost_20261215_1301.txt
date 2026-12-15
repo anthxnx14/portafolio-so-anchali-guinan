@@ -1,0 +1,144 @@
+Informe del jefe de cocina · localhost · 2026-12-15 13:01
+
+=== 1 · Cores y SMT (CPU lógicas) ===
+CPU lógicas:   4
+Cores físicos:  4 (4 por socket x 1 socket(s))
+SMT:           no (1 hilo de hardware por core)
+→ Sección 1: OK
+
+=== 2 · Carga frente a CPU lógicas (umbral: 1.0 por CPU) ===
+Carga promedio: 1 min = 0.47 · 5 min = 0.27 · 15 min = 0.16
+Tareas (ejecución/total): 1/684
+Carga 1 min por CPU lógica: 0.12 (límite umbral: 4.00 en 4 CPU)
+→ Sección 2: OK
+
+=== 3 · Los 5 procesos con más hilos ===
+  PID 4211   · 28   hilos · ptyxis
+  PID 3209   · 24   hilos · gnome-shell
+  PID 3933   · 14   hilos · mutter-x11-fram
+  PID 3514   · 10   hilos · evolution-calen
+  PID 3463   · 9    hilos · evolution-alarm
+Total: 275 procesos y 684 hilos
+→ Sección 3: OK
+
+=== 4 · Los 5 con más cambios de contexto involuntarios ===
+  PID 3209   · gnome-shell      · inv: 84104    · vol: 253154   (E/S o espera)
+  PID 4211   · ptyxis           · inv: 38922    · vol: 148808   (E/S o espera)
+  PID 3650   · Xwayland         · inv: 3261     · vol: 3964     (E/S o espera)
+  PID 3649   · sssd_kcm         · inv: 3231     · vol: 2208     (cálculo)
+  PID 3318   · ibus-daemon      · inv: 2872     · vol: 20190    (E/S o espera)
+→ Sección 4: OK
+
+=== 5 · Procesos con prioridad distinta de la normal ===
+Nice < 0 (más urgentes):  81
+Nice > 0 (sin apuro):     3
+Tiempo real (FF / RR):    11
+Detalle (PID · NI · CLS · NOMBRE):
+  PID 4      · NI -20  · CLS TS   · kworker/R-rcu_gp
+  PID 5      · NI -20  · CLS TS   · kworker/R-sync_wq
+  PID 6      · NI -20  · CLS TS   · kworker/R-kvfree_rcu_reclaim
+  PID 7      · NI -20  · CLS TS   · kworker/R-slub_flushwq
+  PID 8      · NI -20  · CLS TS   · kworker/R-netns
+  PID 11     · NI -20  · CLS TS   · kworker/0:0H-events_highpri
+  PID 14     · NI -20  · CLS TS   · kworker/R-mm_percpu_wq
+  PID 19     · NI -    · CLS FF   · migration/0
+  PID 20     · NI -    · CLS FF   · idle_inject/0
+  PID 23     · NI -    · CLS FF   · idle_inject/1
+  PID 24     · NI -    · CLS FF   · migration/1
+  PID 29     · NI -    · CLS FF   · idle_inject/2
+  PID 30     · NI -    · CLS FF   · migration/2
+  PID 33     · NI -20  · CLS TS   · kworker/2:0H-events_highpri
+  PID 35     · NI -    · CLS FF   · idle_inject/3
+  PID 36     · NI -    · CLS FF   · migration/3
+  PID 39     · NI -20  · CLS TS   · kworker/3:0H-events_highpri
+  PID 47     · NI -20  · CLS TS   · kworker/R-inet_frag_wq
+  PID 56     · NI -20  · CLS TS   · kworker/R-writeback
+  PID 58     · NI 5    · CLS TS   · ksmd
+  PID 59     · NI 19   · CLS TS   · khugepaged
+  PID 60     · NI -20  · CLS TS   · kworker/R-cryptd
+  PID 61     · NI -20  · CLS TS   · kworker/R-kblockd
+  PID 62     · NI -20  · CLS TS   · kworker/R-blkcg_punt_bio
+  PID 63     · NI -20  · CLS TS   · kworker/R-kintegrityd
+  PID 64     · NI -    · CLS FF   · irq/9-acpi
+  PID 66     · NI -20  · CLS TS   · kworker/R-tpm_dev_wq
+  PID 67     · NI -20  · CLS TS   · kworker/R-md_bitmap
+  PID 68     · NI -20  · CLS TS   · kworker/R-md
+  PID 69     · NI -20  · CLS TS   · kworker/R-edac-poller
+  PID 70     · NI -    · CLS FF   · watchdogd
+  PID 72     · NI -20  · CLS TS   · kworker/2:1H-xfs-log/dm-0
+  PID 92     · NI -20  · CLS TS   · kworker/R-kthrotld
+  PID 97     · NI -20  · CLS TS   · kworker/R-acpi_thermal_pm
+  PID 100    · NI -20  · CLS TS   · kworker/R-kmpath_rdacd
+  PID 101    · NI -20  · CLS TS   · kworker/R-kaluad
+  PID 104    · NI -20  · CLS TS   · kworker/R-mld
+  PID 105    · NI -20  · CLS TS   · kworker/R-ipv6_addrconf
+  PID 110    · NI -20  · CLS TS   · kworker/R-kstrp
+  PID 116    · NI -20  · CLS TS   · kworker/u21:0
+  PID 117    · NI -20  · CLS TS   · kworker/u22:0
+  PID 118    · NI -20  · CLS TS   · kworker/u23:0-ttm
+  PID 119    · NI -20  · CLS TS   · kworker/u24:0
+  PID 255    · NI -20  · CLS TS   · kworker/0:1H-kblockd
+  PID 257    · NI -20  · CLS TS   · kworker/1:1H-kblockd
+  PID 309    · NI -20  · CLS TS   · kworker/R-kmpathd
+  PID 310    · NI -20  · CLS TS   · kworker/R-kmpath_handlerd
+  PID 457    · NI -20  · CLS TS   · kworker/R-iscsi_conn_cleanup
+  PID 461    · NI -20  · CLS TS   · kworker/R-tls-strp
+  PID 463    · NI -20  · CLS TS   · kworker/R-cnic_wq
+  PID 464    · NI -20  · CLS TS   · bnx2i_thread/0
+  PID 465    · NI -20  · CLS TS   · bnx2i_thread/1
+  PID 466    · NI -20  · CLS TS   · bnx2i_thread/2
+  PID 467    · NI -20  · CLS TS   · bnx2i_thread/3
+  PID 648    · NI -20  · CLS TS   · kworker/R-ata_sff
+  PID 650    · NI -20  · CLS TS   · kworker/R-nvme-wq
+  PID 651    · NI -20  · CLS TS   · kworker/R-nvme-reset-wq
+  PID 652    · NI -20  · CLS TS   · kworker/R-nvme-delete-wq
+  PID 653    · NI -20  · CLS TS   · kworker/R-nvme-auth-wq
+  PID 654    · NI -20  · CLS TS   · kworker/R-iprt-VBoxWQueue
+  PID 663    · NI -20  · CLS TS   · kworker/R-nvme_tcp_wq
+  PID 674    · NI -20  · CLS TS   · kworker/R-scsi_tmf_1
+  PID 677    · NI -20  · CLS TS   · kworker/R-scsi_tmf_2
+  PID 679    · NI -20  · CLS TS   · kworker/R-scsi_tmf_0
+  PID 765    · NI -20  · CLS TS   · kworker/R-kdmflush/253:0
+  PID 771    · NI -20  · CLS TS   · kworker/R-kdmflush/253:1
+  PID 804    · NI -20  · CLS TS   · kworker/R-xfsalloc
+  PID 805    · NI -20  · CLS TS   · kworker/R-xfs_mru_cache
+  PID 806    · NI -20  · CLS TS   · kworker/R-xfs-buf/dm-0
+  PID 807    · NI -20  · CLS TS   · kworker/R-xfs-conv/dm-0
+  PID 808    · NI -20  · CLS TS   · kworker/R-xfs-reclaim/dm-0
+  PID 809    · NI -20  · CLS TS   · kworker/R-xfs-blockgc/dm-0
+  PID 810    · NI -20  · CLS TS   · kworker/R-xfs-inodegc/dm-0
+  PID 811    · NI -20  · CLS TS   · kworker/R-xfs-log/dm-0
+  PID 812    · NI -20  · CLS TS   · kworker/R-xfs-cil/dm-0
+  PID 1010   · NI -    · CLS FF   · irq/18-vmwgfx
+  PID 1011   · NI -20  · CLS TS   · kworker/R-ttm
+  PID 1019   · NI -20  · CLS TS   · kworker/R-xfs-buf/sda2
+  PID 1021   · NI -20  · CLS TS   · kworker/R-xfs-conv/sda2
+  PID 1022   · NI -20  · CLS TS   · kworker/R-xfs-reclaim/sda2
+  PID 1023   · NI -20  · CLS TS   · kworker/R-xfs-blockgc/sda2
+  PID 1024   · NI -20  · CLS TS   · kworker/R-xfs-inodegc/sda2
+  PID 1025   · NI -20  · CLS TS   · kworker/R-xfs-log/sda2
+  PID 1027   · NI -20  · CLS TS   · kworker/R-xfs-cil/sda2
+  PID 1055   · NI -4   · CLS TS   · auditd
+  PID 1057   · NI -4   · CLS TS   · sedispatch
+  PID 1113   · NI 1    · CLS TS   · rtkit-daemon
+  PID 1157   · NI -    · CLS IDL  · alsactl
+  PID 3693   · NI -11  · CLS TS   · pipewire
+  PID 3694   · NI -11  · CLS TS   · wireplumber
+  PID 3699   · NI -11  · CLS TS   · pipewire-pulse
+  PID 4104   · NI -20  · CLS TS   · kworker/1:2H-kblockd
+  PID 4487   · NI -    · CLS IDL  · tracker-miner-f
+  PID 5186   · NI -20  · CLS TS   · kworker/u25:1
+  PID 5187   · NI -20  · CLS TS   · kworker/u25:2
+  PID 5200   · NI -20  · CLS TS   · kworker/u23:1-ttm
+  PID 5202   · NI -20  · CLS TS   · kworker/3:1H-kblockd
+→ Sección 5: OK
+
+=== 6 · Veredicto ===
+  Sección 1: OK
+  Sección 2: OK
+  Sección 3: OK
+  Sección 4: OK
+  Sección 5: OK
+Resultado global: OK (planificador sin saturación)
+
+Informe guardado en: jefe_cocina_localhost_20261215_1301.txt
