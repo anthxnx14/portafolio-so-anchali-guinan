@@ -15,24 +15,6 @@ Implementación paralela en Bash (Linux) y PowerShell (Windows) de un lanzador d
 - `1`: una o más tareas terminaron con código distinto de `0` (`VEREDICTO: FALLA`).
 - `2`: error de uso (falta argumento, archivo ilegible o lista vacía).
 
-## Estructura de `semana08/`
-
-| Archivo | Sistema | Responsable | Función |
-| :--- | :--- | :--- | :--- |
-| `lanzador_tareas.sh` | Linux (Bash) | Jonathan Guiñan | Script lanzador con las secciones 1 a 4 |
-| `tareas_linux.txt` | Linux | Jonathan Guiñan | Lista de entrada con 5 órdenes de prueba |
-| `informe_linux.txt` | Linux | Jonathan Guiñan | Salida real capturada de la ejecución |
-| `lanzador_tareas.ps1` | Windows (PowerShell) | Anthony Anchali | Script lanzador equivalente en PowerShell |
-| `tareas_windows.txt` | Windows | Anthony Anchali | Lista de entrada de órdenes para Windows |
-| `informe_windows.txt` | Windows | Anthony Anchali | Salida real capturada en PowerShell |
-| `README.md` | Ambos | Pareja | Documentación de la práctica y evidencia |
-
-## Secciones implementadas
-
-1. **Lista de tareas:** lee el archivo línea por línea (`while IFS= read -r` en Bash / `Get-Content` en PowerShell), elimina comentarios y líneas en blanco, e imprime `Tareas leídas: N`.
-2. **Lanzamiento:** ejecuta cada orden en segundo plano (`bash -c "..." &` y `$!` en Bash / `Start-Process -PassThru` en PowerShell) y registra `[N] PID <pid> PPID <ppid> <orden>`.
-3. **Espera y códigos de salida:** espera a cada proceso hijo conforme va terminando (`wait -n -p TERMINO` en Bash / `HasExited` y `WaitForExit()` en PowerShell) para registrar su código de salida y su duración real.
-4. **Resumen y veredicto:** muestra la tabla `N · PID · CÓDIGO · DURACIÓN · TAREA`, cuenta las tareas fallidas y devuelve el código correspondiente (`0` o `1`).
 
 ## Ejecución en Linux (AlmaLinux)
 
