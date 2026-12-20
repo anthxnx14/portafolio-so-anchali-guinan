@@ -54,7 +54,7 @@ echo "Código de salida: $?"
 
 ### Evidencia registrada (`informe_linux.txt`)
  
- 
+
 - **Tareas leídas:** `5`
 - **PPID del script lanzador:** `5425`
 - **Orden real de finalización:** `[3]` → `[2]` → `[4]` → `[5]` → `[1]`
@@ -69,8 +69,3 @@ echo "Código de salida: $?"
 | 4 | 5434 | 2 | 0.0 s | `ls /carpeta/que/no/existe` |
 | 5 | 5436 | 3 | 1.0 s | `sleep 1; exit 3` |
 
-<<<<<<< HEAD
-> **Por qué se usa `wait -n -p` y no `wait "${PIDS[$i]}"` en orden:** si la tarea 1 (`sleep 2`) tarda más que la tarea 5 (`sleep 1; exit 3`), esperar primero por el PID de la tarea 1 bloquearía la medición y la tarea 5 parecería haber durado 2.0 s en lugar de 1.0 s. Con `wait -n -p` cada hijo se recoge en el instante en que realmente termina. 
-=======
-> **Por qué se usa `wait -n -p` y no `wait "${PIDS[$i]}"` en orden:** si la tarea 1 (`sleep 2`) tarda más que la tarea 5 (`sleep 1; exit 3`), esperar primero por el PID de la tarea 1 bloquearía la medición y la tarea 5 parecería haber durado 2.0 s en lugar de 1.0 s. Con `wait -n -p` cada hijo se recoge en el instante en que realmente termina.
->>>>>>> 6655c68c57c54413507e40bf2ea8f66a474a63d7
