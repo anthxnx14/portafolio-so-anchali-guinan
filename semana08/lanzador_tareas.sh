@@ -7,7 +7,9 @@
 #  veredicto.  Código de salida: 0 si todas terminaron con 0; 1 si alguna falló;
 #  2 si hay un error de uso.
 #  Uso:  ./lanzador_tareas.sh tareas_linux.txt
-#  Integrantes: Anchali · Guiñan
+#  Autores:     Anthony Anchali · Jonathan Guiñan
+#  Fecha:       2026-12-19
+#  Uso de IA:   Se utilizó IA generativa únicamente como apoyo para la elaboración y revisión del código Bash
 # =============================================================================
 
 ARCHIVO="${1:-}"
