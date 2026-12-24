@@ -51,3 +51,40 @@ echo "Código de salida: $?"
 | 4 | 5434 | 2 | 0.0 s | `ls /carpeta/que/no/existe` |
 | 5 | 5436 | 3 | 1.0 s | `sleep 1; exit 3` |
 
+
+## Ejecución en Windows (PowerShell 7)
+
+**Requisitos:** PowerShell 7 instalado. No requiere permisos de administrador.
+
+**Ejecutar el lanzador:**
+
+```powershell
+pwsh -ExecutionPolicy Bypass -File ".\semana08\lanzador_tareas.ps1" ".\semana08\tareas_windows.txt"
+```
+
+**Consultar el código de salida:**
+
+```powershell
+$LASTEXITCODE
+```
+
+**Generar el informe (`informe_windows.txt`):**
+
+```powershell
+$salida = & pwsh -ExecutionPolicy Bypass -File ".\semana08\lanzador_tareas.ps1" ".\semana08\tareas_windows.txt" 2>&1
+$codigo = $LASTEXITCODE
+$salida | Out-File ".\semana08\informe_windows.txt" -Encoding utf8
+Add-Content ".\semana08\informe_windows.txt" "`nCódigo de salida del lanzador: $codigo"
+```
+
+### Evidencia registrada (`informe_windows.txt`)
+
+- **Tareas leídas:** 5.
+- **Procesos hijos creados:** 5.
+- **Tareas correctas:** 3, con código de salida `0`.
+- **Tareas fallidas:** 2, con códigos `1` y `3`.
+- **Espera:** se detecta la finalización de los procesos mediante `HasExited` y se recupera el código con `ExitCode`.
+- **Resultado:** `VEREDICTO: FALLA (2/5 tareas terminaron con código distinto de 0)`.
+- **Código de salida del lanzador:** `1`.
+
+Las dos tareas fallidas son intencionales. Una intenta acceder a una ruta inexistente y la otra termina explícitamente con código `3`.
