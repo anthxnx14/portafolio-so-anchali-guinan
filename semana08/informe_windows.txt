@@ -1,0 +1,31 @@
+== 1. Lista de tareas ==
+Tareas leidas: 5
+
+== 2. Lanzamiento ==
+[1] PID 10256 PPID 940 Start-Sleep -Seconds 2
+[2] PID 20060 PPID 940 Get-ChildItem $env:WINDIR | Out-Null
+[3] PID 5684 PPID 940 Get-Process -Id $PID | Out-Null
+[4] PID 18720 PPID 940 Get-Item C:\carpeta\que\no\existe
+[5] PID 11596 PPID 940 Start-Sleep -Seconds 1; exit 3
+
+== 3. Espera y codigos de salida ==
+[2] PID 20060 termino con codigo 0 (0.6 s)
+[3] PID 5684 termino con codigo 0 (0.6 s)
+Get-Item: No se encuentra la ruta de acceso 'C:\carpeta\que\no\existe' porque no existe.
+[4] PID 18720 termino con codigo 1 (0.8 s)
+[5] PID 11596 termino con codigo 3 (1.7 s)
+[1] PID 10256 termino con codigo 0 (2.7 s)
+
+== 4. Resumen ==
+
+[32;1mN[0m[32;1m   PID[0m[32;1m Codigo[0m[32;1m Duracion[0m[32;1m Tarea[0m
+[32;1m-[0m [32;1m  ---[0m [32;1m------[0m [32;1m--------[0m [32;1m-----[0m
+1 10256      0     2,70 Start-Sleep -Seconds 2
+2 20060      0     0,60 Get-ChildItem $env:WINDIR | Out-Null
+3  5684      0     0,60 Get-Process -Id $PID | Out-Null
+4 18720      1     0,80 Get-Item C:\carpeta\que\no\existe
+5 11596      3     1,70 Start-Sleep -Seconds 1; exit 3
+
+VEREDICTO: FALLA (2/5 tareas terminaron con codigo distinto de 0)
+
+Código de salida del lanzador: 1
